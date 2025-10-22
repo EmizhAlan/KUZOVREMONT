@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-brandBlack text-gray-100 font-sans bg-black bg-gray-800 text-white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 767px) {
+  .service-menu-mobile {
+    flex-direction: column;
+    width: 280px !important;
+  }
+  
+  .service-menu-desktop {
+    display: none;
+  }
+  
+  .service-menu-mobile-list {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .service-menu-mobile {
+    display: none;
+  }
+  
+  .service-menu-desktop {
+    display: flex;
+  }
+}
+
+/* В твоем глобальном CSS */
+.prevent-overflow {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.container-safe {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.service-card {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media (max-width: 768px) {
+  .mobile-safe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+}
