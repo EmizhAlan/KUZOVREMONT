@@ -103,14 +103,12 @@ export default function Contacts() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <iframe
-              src="https://yandex.ru/map-widget/v1/?um=constructor%3A1a2b3c4d5e6f7g8h9i0j&amp;source=constructor"
-              width="100%"
-              height="500"
-              frameBorder="0"
-              title="Яндекс Карта - Наш автосервис в Краснодаре"
-              className="rounded-2xl"
-            ></iframe>
+            <iframe 
+            src="https://yandex.ru/map-widget/v1/?um=constructor%3A5e74c5ca802d927dd58c26a97176fb2c71339cfa01d824d7019822ff2d7a8631&amp;source=constructor" 
+            width="600" 
+            height="750" 
+            frameborder="0">
+            </iframe>
           </motion.div>
         </div>
 

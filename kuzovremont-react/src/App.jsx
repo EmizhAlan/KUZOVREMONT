@@ -5,16 +5,20 @@ import Promotions from './components/Promotions';
 import Services from "./components/Services";
 import Contacts from "./components/Contacts";
 import Footer from "./components/Footer";
+import FAQAccordion from './components/FAQAccordion';
+import FontLoader from './components/FontLoader';
 
 function App() {
   return (
     <>
+      <FontLoader />
       <Navbar />
 
       <Hero />
       <Services />
       <Promotions />
       <About />
+      <FAQAccordion />
       <Contacts />
       <Footer />
     </>
