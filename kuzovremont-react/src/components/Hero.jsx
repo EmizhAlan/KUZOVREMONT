@@ -8,7 +8,7 @@ export default function Hero() {
   const itemsRef = useRef([]);
 
   const priceItems = [
-    { name: "Бампер передний", price: "от 6 000 ₽", image: "/images/bumper-front.jpg" },
+    { name: "Бампер передний", price: "от 6 000 ₽", image: "/images/services/kuzovnye_raboty.avif" },
     { name: "Капот", price: "от 7 000 ₽", image: "/images/hood.jpg" },
     { name: "Зеркало", price: "от 800 ₽", image: "/images/mirror.jpg" },
     { name: "Крыша", price: "от 10 000 ₽", image: "/images/roof.jpg" },
@@ -81,8 +81,23 @@ export default function Hero() {
   };
 
   return (
-    <section id="hero" className="w-full min-h-screen overflow-hidden bg-gradient-to-b from-black to-gray-900 px-3 sm:px-4 pb-20 pt-16">
-      <div className="relative w-full min-h-screen flex flex-col justify-center items-center text-center">
+    <section id="hero" className="w-full min-h-screen overflow-hidden bg-gradient-to-b from-black to-gray-900 px-3 sm:px-4 pb-20 pt-16 relative">
+      {/* Видео на фоне */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute top-0 left-0 w-full h-full object-cover z-0"
+      >
+        <source src="/vid/vide.mp4" type="video/mp4" />
+        Ваш браузер не поддерживает видео.
+      </video>
+      
+      {/* Затемнение поверх видео для лучшей читаемости текста */}
+      <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-1"></div>
+
+      <div className="relative w-full min-h-screen flex flex-col justify-center items-center text-center z-10">
         {/* Фоновые анимированные круги */}
         <motion.div
           className="absolute w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-orange-500/20 rounded-full blur-3xl -z-10"
@@ -140,7 +155,7 @@ export default function Hero() {
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.2 }}
           >
-            <span className="text-base">📸</span>
+            
             <span className="whitespace-nowrap">Отправить фото</span>
           </motion.a>
           
@@ -156,7 +171,7 @@ export default function Hero() {
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3 }}
           >
-            <span className="text-base">💬</span>
+            
             <span className="whitespace-nowrap">Написать нам</span>
           </motion.a>
         </motion.div>

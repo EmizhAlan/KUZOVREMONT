@@ -13,9 +13,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  @apply bg-brandBlack text-gray-100 font-sans bg-black bg-gray-800 text-white;
-}
+
 
 html {
   scroll-behavior: smooth;

@@ -332,7 +332,7 @@ export default function About() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            📸 Отправить фото на оценку
+            Отправить фото на оценку
           </motion.a>
         </motion.div>
       </div>

@@ -105,7 +105,7 @@ export default function Contacts() {
           >
             <iframe 
             src="https://yandex.ru/map-widget/v1/?um=constructor%3A5e74c5ca802d927dd58c26a97176fb2c71339cfa01d824d7019822ff2d7a8631&amp;source=constructor" 
-            width="600" 
+            width="1000" 
             height="750" 
             frameborder="0">
             </iframe>

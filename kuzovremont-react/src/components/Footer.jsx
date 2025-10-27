@@ -70,7 +70,7 @@ export default function Footer() {
             whileHover="hover"
           >
             <h3 className="text-xl font-bold text-orange-500 mb-6 flex items-center gap-3">
-              <FaMapMarkerAlt className="text-orange-400" />
+              
               Контакты
             </h3>
             <div className="space-y-4">
@@ -119,7 +119,7 @@ export default function Footer() {
             className="bg-gray-800/30 rounded-2xl p-6 border border-gray-700/50"
             whileHover="hover"
           >
-            <h3 className="text-xl font-bold text-orange-500 mb-6">🛠️ Услуги</h3>
+            <h3 className="text-xl font-bold text-orange-500 mb-6">Услуги</h3>
             <div className="grid gap-2">
               {[
                 'Кузовной ремонт',
@@ -152,7 +152,7 @@ export default function Footer() {
             whileHover="hover"
           >
             <h3 className="text-xl font-bold text-orange-500 mb-6 flex items-center gap-3">
-              <FaShieldAlt className="text-orange-400" />
+              
               Информация
             </h3>
             <div className="grid gap-2">
@@ -183,7 +183,7 @@ export default function Footer() {
             className="bg-gray-800/30 rounded-2xl p-6 border border-gray-700/50"
             whileHover="hover"
           >
-            <h3 className="text-xl font-bold text-orange-500 mb-6">💬 Свяжитесь с нами</h3>
+            <h3 className="text-xl font-bold text-orange-500 mb-6">Свяжитесь с нами</h3>
             <div className="space-y-4">
               <motion.a
                 href="https://web.telegram.org/a/#987073868"
