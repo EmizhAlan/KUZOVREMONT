@@ -198,16 +198,16 @@ export default function Footer() {
               </motion.a>
               
               <motion.a
-  href="https://wa.me/79183391232?text=Здравствуйте!%20У%20меня%20есть%20вопрос%20по%20поводу%20ремонта%20автомобиля"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="flex items-center gap-3 bg-gradient-to-r from-green-500 to-green-600 text-white p-4 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all group"
-  whileHover={{ scale: 1.02 }}
-  whileTap={{ scale: 0.98 }}
->
-  <FaWhatsapp className="text-xl" />
-  <span>Написать в WhatsApp</span>
-</motion.a>
+                href="https://wa.me/79183391232?text=Здравствуйте!%20У%20меня%20есть%20вопрос%20по%20поводу%20ремонта%20автомобиля"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-gradient-to-r from-green-500 to-green-600 text-white p-4 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all group"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <FaWhatsapp className="text-xl" />
+                <span>Написать в WhatsApp</span>
+              </motion.a>
               
               <div className="pt-4 border-t border-gray-700">
                 <p className="text-sm text-gray-400 mb-3">Быстрая связь</p>
@@ -237,20 +237,35 @@ export default function Footer() {
                 className="text-gray-400 text-sm"
                 whileHover={{ color: "#f97316" }}
               >
-                © 2025 СТО «Кузов Профи». Все права защищены.
+                Copyright © – 2025 СТО «Кузов Профи». Все права защищены.
               </motion.p>
               <p className="text-gray-500 text-xs mt-1">
-                Цены указаны справочно и могут быть уточнены при личной консультации.
+                Указанные цены на сайте носят информационный характер и не являются публичной офертой.
               </p>
             </div>
             
             <motion.div
               className="flex items-center gap-6 text-xs text-gray-500"
-              whileHover={{ color: "#f97316" }}
             >
-              <span>Политика конфиденциальности</span>
+              <motion.a
+                href="/files/politika_konf.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-orange-400 transition-colors cursor-pointer"
+                whileHover={{ color: "#f97316" }}
+              >
+                Политика конфиденциальности
+              </motion.a>
               <span>•</span>
-              <span>Публичная оферта</span>
+              <motion.a
+                href="https://isni.ru/upload/iblock/c7a/c7ad024bdbc6056213cb684a8a956ce5.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-orange-400 transition-colors cursor-pointer"
+                whileHover={{ color: "#f97316" }}
+              >
+                Публичная оферта
+              </motion.a>
             </motion.div>
           </div>
         </motion.div>

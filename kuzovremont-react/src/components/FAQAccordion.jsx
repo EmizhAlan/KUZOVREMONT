@@ -42,13 +42,17 @@ const FAQItem = ({ question, answer, index, isOpen, onClick }) => {
           <span className="faq-question-text">{question}</span>
         </div>
         <motion.div
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.3 }}
           className="faq-icon"
         >
           <div className="faq-icon-inner">
+            {/* Горизонтальная линия (всегда видна) */}
             <div className="faq-icon-line-horizontal" />
-            <div className={`faq-icon-line-vertical ${isOpen ? 'faq-icon-line-vertical--hidden' : ''}`} />
+            {/* Вертикальная линия (скрывается при открытии) */}
+            <motion.div
+              className="faq-icon-line-vertical"
+              animate={{ opacity: isOpen ? 0 : 1 }}
+              transition={{ duration: 0.3 }}
+            />
           </div>
         </motion.div>
       </motion.button>
@@ -189,14 +193,11 @@ export default function FAQAccordion({
           whileTap={{ scale: 0.98 }}
         >
           <span className="button-text">Отправить фото</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M13 7L19 13L13 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
+          
         </motion.a>
         
         <motion.a
-          href="tel:+79999999999" // Замените на ваш номер телефона
+          href="tel:+89183391232" // Замените на ваш номер телефона
           className="cta-button cta-button-secondary"
           whileHover={{ 
             scale: 1.02,
@@ -323,6 +324,9 @@ export default function FAQAccordion({
           width: 1.5rem;
           height: 1.5rem;
           position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
         
         .faq-icon-line-horizontal {
@@ -346,10 +350,6 @@ export default function FAQAccordion({
           background-color: var(--accent-color);
           border-radius: 0.125rem;
           transition: opacity 0.3s;
-        }
-        
-        .faq-icon-line-vertical--hidden {
-          opacity: 0;
         }
         
         .faq-answer-container {
@@ -473,7 +473,7 @@ export default function FAQAccordion({
   align-items: center;
   gap: 0.75rem;
   padding: 1.25rem 2rem;
-  border-radius: 2rem;
+  border-radius: 0.5rem;
   font-weight: 600;
   font-size: 1.125rem;
   text-decoration: none;
@@ -484,6 +484,7 @@ export default function FAQAccordion({
   overflow: hidden;
   min-width: 200px;
   justify-content: center;
+  height: 50px;
 }
 
 .cta-button::before {
@@ -503,7 +504,7 @@ export default function FAQAccordion({
 
 /* Основная кнопка (Telegram) */
 .cta-button-primary {
-  background: linear-gradient(135deg, var(--accent-color), #ea580c);
+  background: linear-gradient(135deg, var(--accent-color), #cb5c0e, #ea580c);
   color: white;
   box-shadow: 0 8px 25px rgba(249, 115, 22, 0.3);
   border: 2px solid transparent;

@@ -29,6 +29,23 @@ export default function Navbar() {
     setIsMenuOpen(false);
   };
 
+  const scrollToAbout = () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  const scrollToReviews = () => {
+    const aboutSection = document.getElementById('reviews');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -58,6 +75,12 @@ export default function Navbar() {
           {/* Десктопное меню */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-gray-300 font-medium">
             <button 
+              onClick={scrollToAbout}
+              className="hover:text-orange-400 transition text-sm lg:text-base"
+            >
+              О компании
+            </button>
+            <button 
               onClick={scrollToPrice}
               className="hover:text-orange-400 transition text-sm lg:text-base"
             >
@@ -69,9 +92,17 @@ export default function Navbar() {
             >
               Контакты
             </button>
+
+            <button 
+              onClick={scrollToReviews}
+              className="hover:text-orange-400 transition text-sm lg:text-base"
+            >
+              Отзывы
+            </button>
+            
             <a
               href="tel:+79183391232"
-              className="flex items-center gap-2 bg-orange-500 text-black px-3 py-2 lg:px-4 lg:py-2 rounded-full font-semibold hover:bg-orange-400 transition text-sm"
+              className="flex items-center gap-3 bg-orange-500 text-black px-3 py-2 lg:px-4 lg:py-2 rounded-full font-regular hover:bg-orange-400 transition"
             >
               <FaPhoneAlt /> <span className="hidden sm:inline">Позвонить</span>
             </a>
@@ -139,30 +170,44 @@ export default function Navbar() {
                 </button>
 
                 {/* Навигационные ссылки */}
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-6">
                   <button
                     onClick={scrollToHero}
-                    className="text-left text-2xl font-bold text-orange-500 mb-4"
+                    className="text-left text-2xl font-bold text-orange-500 mb-2"
                   >
                     KUZOV<span className="text-gray-100">REMONT</span>
                   </button>
 
                   <button
+                    onClick={scrollToAbout}
+                    className="text-xl text-gray-300 hover:text-orange-400 transition text-left py-3 border-b border-gray-700"
+                  >
+                    О компании
+                  </button>
+
+                  <button
                     onClick={scrollToPrice}
-                    className="text-xl text-gray-300 hover:text-orange-400 transition text-left py-2 border-b border-gray-700"
+                    className="text-xl text-gray-300 hover:text-orange-400 transition text-left py-3 border-b border-gray-700"
                   >
                     Услуги
                   </button>
 
                   <button
                     onClick={scrollToContacts}
-                    className="text-xl text-gray-300 hover:text-orange-400 transition text-left py-2 border-b border-gray-700"
+                    className="text-xl text-gray-300 hover:text-orange-400 transition text-left py-3 border-b border-gray-700"
                   >
                     Контакты
                   </button>
 
+                  <button
+                    onClick={scrollToReviews}
+                    className="text-xl text-gray-300 hover:text-orange-400 transition text-left py-3 border-b border-gray-700"
+                  >
+                    Отзывы
+                  </button>
+
                   {/* Телефон в мобильном меню */}
-                  <div className="mt-8 pt-6 border-t border-gray-700">
+                  <div className="mt-4">
                     <a
                       href="tel:+79183391232"
                       className="flex items-center justify-center gap-3 bg-orange-500 text-black px-6 py-3 rounded-full font-semibold hover:bg-orange-400 transition text-lg"

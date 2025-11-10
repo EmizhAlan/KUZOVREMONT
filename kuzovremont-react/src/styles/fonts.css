@@ -1,100 +1,71 @@
-/* src/styles/fonts.css */
-
-/* GT Eesti Pro Display */
+/* GT Estipro Display - Regular */
 @font-face {
-  font-family: 'GT Eesti Pro Display';
-  src: url('/fonts/gteestiprodisplay_thin.otf') format('opentype');
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GT Eesti Pro Display';
-  src: url('/fonts/gteestiprodisplay_light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GT Eesti Pro Display';
+  font-family: 'GTEstiproDisplay';
   src: url('/fonts/gteestiprodisplay_regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
+/* GT Estipro Display - Bold */
 @font-face {
-  font-family: 'GT Eesti Pro Display';
-  src: url('/fonts/gteestiprodisplay_medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GT Eesti Pro Display';
+  font-family: 'GTEstiproDisplay';
   src: url('/fonts/gteestiprodisplay_bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
+/* GT Estipro Display - Light */
 @font-face {
-  font-family: 'GT Eesti Pro Display';
+  font-family: 'GTEstiproDisplay';
+  src: url('/fonts/gteestiprodisplay_light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* GT Estipro Display - Medium */
+@font-face {
+  font-family: 'GTEstiproDisplay';
+  src: url('/fonts/gteestiprodisplay_medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* GT Estipro Display - Thin */
+@font-face {
+  font-family: 'GTEstiproDisplay';
+  src: url('/fonts/gteestiprodisplay_thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* GT Estipro Display - Ultrabold */
+@font-face {
+  font-family: 'GTEstiproDisplay';
   src: url('/fonts/gteestiprodisplay_ultrabold.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 
-/* SF Pro Display - исправленная версия */
-@font-face {
-  font-family: 'SF Pro Display';
-  src: url('/fonts/SF-Pro-Display-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Display';
-  src: url('/fonts/SF-Pro-Display-Medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Display';
-  src: url('/fonts/SF-Pro-Display-Light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Gotham Pro */
 @font-face {
-  font-family: 'Gotham Pro';
+  font-family: 'GothamPro';
   src: url('/fonts/gothampro.ttf') format('truetype');
-  font-weight: 200;
+  font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
+/* SF Pro Display - Bold */
 @font-face {
-  font-family: 'Gotham Pro';
-  src: url('/fonts/gothampro.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Gotham Pro';
-  src: url('/fonts/gothampro.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'SFProDisplay';
+  src: url('/fonts/SF-Pro-Display-Bold.otf') format('opentype');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Services() {
   const servicesList = [
@@ -67,38 +67,38 @@ export default function Services() {
   };
 
   const serviceImages = {
-    "Кузовной ремонт": "public/images/services/kuzovnye_raboty.avif",
-    "Рихтовка": "public/images/services/kuzovnye_raboty.avif",
-    "Реставрация автомобиля": "public/images/services/kuzovnye_raboty.avif",
-    "Арматурные работы": "public/images/services/kuzovnye_raboty.avif",
-    "Малярные работы": "public/images/services/kuzovnye_raboty.avif",
-    "Подбор автоэмалей": "public/images/services/kuzovnye_raboty.avif",
-    "Антикор": "public/images/services/kuzovnye_raboty.avif",
-    "Детейлинг": "public/images/services/kuzovnye_raboty.avif",
-    "Покраска авто": "public/images/services/kuzovnye_raboty.avif",
-    "Ремонт подвески": "public/images/services/kuzovnye_raboty.avif",
-    "Работа с подвеской": "public/images/services/kuzovnye_raboty.avif",
-    "Ремонт двигателя": "public/images/services/kuzovnye_raboty.avif",
-    "Замена деталей двигателя": "public/images/services/kuzovnye_raboty.avif",
-    "Ремонт бампера": "public/images/services/kuzovnye_raboty.avif",
-    "Электрика": "public/images/services/kuzovnye_raboty.avif",
-    "Диагностика": "public/images/services/kuzovnye_raboty.avif",
-    "Проточка авто дисков (цена за диск)": "public/images/services/kuzovnye_raboty.avif",
-    "Покраска авто дисков (Цена за комплект)": "public/images/services/kuzovnye_raboty.avif",
-    "Покраска - проточка авто дисков (цена за комплект)": "public/images/services/kuzovnye_raboty.avif",
-    "Двигатель": "public/images/services/kuzovnye_raboty.avif",
-    "Ходовая часть": "public/images/services/kuzovnye_raboty.avif",
-    "Тормозная система": "public/images/services/kuzovnye_raboty.avif",
-    "Сцепление": "public/images/services/kuzovnye_raboty.avif",
-    "Коробка передач": "public/images/services/kuzovnye_raboty.avif",
-    "Электрооборудование": "public/images/services/kuzovnye_raboty.avif",
-    "Система охлаждения": "public/images/services/kuzovnye_raboty.avif",
-    "Карбюраторы и системы питания": "public/images/services/kuzovnye_raboty.avif",
-    "Вилка": "public/images/services/kuzovnye_raboty.avif",
-    "Рама, подножки, кронштейны, лапки": "public/images/services/kuzovnye_raboty.avif",
-    "Диагностические (общие) работы": "public/images/services/kuzovnye_raboty.avif",
-    "Система впуска и выпуска": "public/images/services/kuzovnye_raboty.avif",
-    "Ремонт пластика": "public/images/services/kuzovnye_raboty.avif",
+    "Кузовной ремонт": "images/services/kuzrem.jpg",
+    "Рихтовка": "images/services/rih.jpg",
+    "Реставрация автомобиля": "images/services/restav.jfif",
+    "Арматурные работы": "images/services/armaturnye-raboty.png",
+    "Малярные работы": "images/services/pokraska-avto.jpg",
+    "Подбор автоэмалей": "images/services/podbor.jpg",
+    "Антикор": "images/services/anticorr.jpg",
+    "Детейлинг": "images/services/detailing.jpg",
+    "Покраска авто": "images/services/pokraska.jpg",
+    "Ремонт подвески": "images/services/remont-hodovoj.jpg",
+    "Работа с подвеской": "images/services/rabota_s_pod.jpg",
+    "Ремонт двигателя": "images/services/remontdvig.jpg",
+    "Замена деталей двигателя": "images/services/zamenad.jpg",
+    "Ремонт бампера": "images/services/remontb.jpg",
+    "Электрика": "images/services/elek.jpg",
+    "Диагностика": "images/services/test.jpeg",
+    "Проточка авто дисков (цена за диск)": "images/services/prot.jpg",
+    "Покраска авто дисков (Цена за комплект)": "images/services/protk.jpeg",
+    "Покраска - проточка авто дисков (цена за комплект)": "images/services/pokprot.jpg",
+    "Двигатель": "images/services/dvig.jpg",
+    "Ходовая часть": "images/services/xodov.jpg",
+    "Тормозная система": "images/services/tormoz.jpg",
+    "Сцепление": "images/services/scep.jfif",
+    "Коробка передач": "images/services/box.jpg",
+    "Электрооборудование": "images/services/obor.png",
+    "Система охлаждения": "images/services/sisox.png",
+    "Карбюраторы и системы питания": "images/services/karb.jpg",
+    "Вилка": "images/services/vil.jpg",
+    "Рама, подножки, кронштейны, лапки": "images/services/rama.jpg",
+    "Диагностические (общие) работы": "images/services/diag.jfif",
+    "Система впуска и выпуска": "images/services/vs1.jpg",
+    "Ремонт пластика": "images/services/plas.jpg",
   };
 
   const servicesData = {
@@ -482,10 +482,28 @@ export default function Services() {
       { name: "24*", price: "Временно отсутствует" },
     ]
   };
+  
 
-  const [hoveredGroup, setHoveredGroup] = useState(null);
-  const [selectedService, setSelectedService] = useState(null);
+  const [activeGroup, setActiveGroup] = useState(null);
+const [selectedService, setSelectedService] = useState(() => {
+  const firstGroup = Object.values(groupedServices)[0];
+  return firstGroup ? firstGroup[0] : null;
+});
   const [mobileOpenGroup, setMobileOpenGroup] = useState(null);
+useEffect(() => {
+  const handleClickOutside = () => {
+    setActiveGroup(null);
+  };
+
+  if (activeGroup) {
+    document.addEventListener('click', handleClickOutside);
+  }
+
+  return () => {
+    document.removeEventListener('click', handleClickOutside);
+  };
+}, [activeGroup]);
+  
 
   return (
     <section id="services" className="px-6 py-20 bg-black text-white">
@@ -514,12 +532,14 @@ export default function Services() {
                 <li
                   key={group}
                   className="relative"
-                  onMouseEnter={() => setHoveredGroup(group)}
-                  onMouseLeave={() => setHoveredGroup(null)}
+                  onClick={(e) => {
+  e.stopPropagation();
+  setActiveGroup(activeGroup === group ? null : group);
+}}
                 >
                   <div
                     className={`cursor-pointer px-4 py-2 rounded transition-all ${
-                      hoveredGroup === group
+                      activeGroup === group
                         ? "bg-orange-500 text-black font-semibold"
                         : "bg-gray-800 text-gray-200 hover:bg-orange-500 hover:text-black"
                     }`}
@@ -528,7 +548,8 @@ export default function Services() {
                   </div>
 
                   {/* ВЫПАДАЮЩЕЕ МЕНЮ ДЛЯ ДЕСКТОПА */}
-                  {hoveredGroup === group && (
+                  {activeGroup === group && (
+                    <div onClick={(e) => e.stopPropagation()}>
                     <div
                       className="absolute top-full mt-1 bg-gray-800 text-white rounded shadow-lg p-4 z-10 flex gap-4"
                       style={{
@@ -545,7 +566,9 @@ export default function Services() {
                           {groupedServices[group].length > 0 && (
                             <div
                               key={groupedServices[group][0]}
-                              onClick={() => setSelectedService(groupedServices[group][0])}
+                              onClick={() => {setSelectedService(groupedServices[group][0]);
+                                setActiveGroup(null);
+                              }}
                               className="flex flex-col items-center justify-center p-4 rounded cursor-pointer hover:bg-orange-500 hover:text-black transition-colors flex-1"
                               style={{
                                 height: '270px',
@@ -576,7 +599,9 @@ export default function Services() {
                             {groupedServices[group].length > 1 && (
                               <div
                                 key={groupedServices[group][1]}
-                                onClick={() => setSelectedService(groupedServices[group][1])}
+                                onClick={() => {setSelectedService(groupedServices[group][1]);
+                                setActiveGroup(null);
+                              }}
                                 className="flex flex-col items-center justify-center p-3 rounded cursor-pointer hover:bg-orange-500 hover:text-black transition-colors flex-1"
                               >
                                 {serviceImages[groupedServices[group][1]] ? (
@@ -598,7 +623,9 @@ export default function Services() {
                             {groupedServices[group].length > 2 && (
                               <div
                                 key={groupedServices[group][2]}
-                                onClick={() => setSelectedService(groupedServices[group][2])}
+                                onClick={() => {setSelectedService(groupedServices[group][2]);
+                                setActiveGroup(null);
+                              }}
                                 className="flex flex-col items-center justify-center p-3 rounded cursor-pointer hover:bg-orange-500 hover:text-black transition-colors flex-1"
                               >
                                 {serviceImages[groupedServices[group][2]] ? (
@@ -626,7 +653,9 @@ export default function Services() {
                             {groupedServices[group].length > 0 && (
                               <div
                                 key={groupedServices[group][0]}
-                                onClick={() => setSelectedService(groupedServices[group][0])}
+                                onClick={() => {setSelectedService(groupedServices[group][0]);
+                                setActiveGroup(null);
+                              }}
                                 className="flex flex-col items-center justify-center p-4 rounded cursor-pointer hover:bg-orange-500 hover:text-black transition-colors"
                                 style={{
                                   height: '270px',
@@ -658,7 +687,9 @@ export default function Services() {
                             {groupedServices[group].length > 1 && (
                               <div
                                 key={groupedServices[group][1]}
-                                onClick={() => setSelectedService(groupedServices[group][1])}
+                                onClick={() => {setSelectedService(groupedServices[group][1]);
+                                setActiveGroup(null);
+                              }}
                                 className="flex flex-col items-center justify-center p-3 rounded cursor-pointer hover:bg-orange-500 hover:text-black transition-colors"
                               >
                                 {serviceImages[groupedServices[group][1]] ? (
@@ -680,7 +711,9 @@ export default function Services() {
                             {groupedServices[group].length > 2 && (
                               <div
                                 key={groupedServices[group][2]}
-                                onClick={() => setSelectedService(groupedServices[group][2])}
+                                onClick={() => {setSelectedService(groupedServices[group][2]);
+                                setActiveGroup(null);
+                              }}
                                 className="flex flex-col items-center justify-center p-3 rounded cursor-pointer hover:bg-orange-500 hover:text-black transition-colors"
                               >
                                 {serviceImages[groupedServices[group][2]] ? (
@@ -707,7 +740,9 @@ export default function Services() {
                                 {groupedServices[group].slice(3).map((service) => (
                                   <li
                                     key={service}
-                                    onClick={() => setSelectedService(service)}
+                                    onClick={() => {setSelectedService(service);
+                                      setActiveGroup(null);
+                                    }}
                                     className="px-3 py-2 hover:bg-orange-500 hover:text-black cursor-pointer rounded text-sm transition-colors"
                                   >
                                     {service}
@@ -718,6 +753,7 @@ export default function Services() {
                           )}
                         </>
                       )}
+                    </div>
                     </div>
                   )}
                 </li>
@@ -1012,4 +1048,5 @@ export default function Services() {
       </div>
     </section>
   );
+  
 }
